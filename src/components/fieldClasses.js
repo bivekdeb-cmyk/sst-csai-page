@@ -1,0 +1,23 @@
+// SSX design-system classes for form fields.
+export const INPUT =
+  "relative flex w-full min-w-0 rounded-md border border-field-border bg-field font-sans text-field-content outline-none transition-[color,background-color,border-color,box-shadow] placeholder:text-field-placeholder selection:bg-action-primary selection:text-action-primary-fg enabled:hover:border-field-border-hover focus-visible:border-border-focus focus-visible:ring-focus-halo focus-visible:ring-halo aria-invalid:border-danger aria-invalid:ring-danger-halo disabled:cursor-not-allowed disabled:border-action-disabled-border disabled:bg-field-disabled disabled:text-content-disabled motion-reduce:transition-none h-control-md px-3 text-base pointer-coarse:text-md";
+
+export const PHONE =
+  "flex w-full min-w-0 items-stretch rounded-md border border-field-border bg-field font-sans text-field-content transition-[border-color,background-color,box-shadow] duration-[var(--motion-duration-instant)] ease-productive-in-out motion-reduce:transition-none [&:not([data-disabled])]:hover:border-field-border-hover focus-within:border-border-focus focus-within:ring-halo focus-within:ring-focus-halo data-[invalid]:border-danger data-[invalid]:ring-danger-halo h-control-md text-base pointer-coarse:text-md";
+
+export const PHONE_NUMBER =
+  "h-full min-w-0 flex-1 rounded-r-md border-0 bg-transparent px-3 font-sans tabular-nums text-inherit outline-none placeholder:text-field-placeholder selection:bg-action-primary selection:text-action-primary-fg disabled:cursor-not-allowed disabled:text-content-disabled";
+
+export const COUNTRY_TRIGGER =
+  "flex min-w-0 items-center px-3 font-sans font-regular text-field-content text-left cursor-pointer outline-none touch-target transition-[color,background-color,border-color,box-shadow] duration-[var(--motion-duration-instant)] ease-productive-in-out motion-reduce:transition-none data-[placeholder]:text-field-placeholder focus-visible:ring-focus-halo text-base h-full w-auto shrink-0 gap-2 pr-2 pl-3 whitespace-nowrap rounded-none rounded-l-md border-0 border-r border-border-control bg-transparent enabled:hover:border-border-control enabled:hover:bg-field-hover enabled:active:border-border-control enabled:active:bg-surface-active data-[state=open]:border-border-control data-[state=open]:bg-surface-active focus-visible:border-border-control focus-visible:bg-field-hover focus-visible:ring-0";
+
+export const SELECT_TRIGGER =
+  "flex w-full min-w-0 items-center gap-2 px-3 rounded-md border border-field-border bg-field font-sans font-regular text-field-content text-left cursor-pointer outline-none touch-target transition-[color,background-color,border-color,box-shadow] duration-[var(--motion-duration-instant)] ease-productive-in-out motion-reduce:transition-none data-[placeholder]:text-field-placeholder enabled:hover:border-field-border-hover enabled:hover:bg-field-hover enabled:active:border-border-control-hover enabled:active:bg-action-secondary-active data-[state=open]:border-field-border-focus focus-visible:border-border-focus focus-visible:ring-focus-halo focus-visible:ring-halo aria-invalid:border-danger aria-invalid:ring-danger-halo disabled:cursor-not-allowed disabled:border-action-disabled-border disabled:bg-field-disabled disabled:text-content-disabled h-control-md text-base";
+
+export const SELECT_VALUE = "block min-w-0 flex-1 truncate in-disabled:text-content-disabled";
+
+export const CHECKBOX =
+  "peer inline-grid size-indicator-sm shrink-0 place-content-center touch-target rounded-md border border-field-border bg-field text-action-primary-fg cursor-pointer outline-none transition-[background-color,border-color,box-shadow] duration-(--motion-duration-instant) ease-productive-in-out motion-reduce:transition-none enabled:hover:border-border-control-hover enabled:hover:bg-surface-hover enabled:active:border-border-control-hover enabled:active:bg-surface-active data-[state=checked]:border-action-primary data-[state=checked]:bg-action-primary data-[state=checked]:enabled:hover:border-action-primary-hover data-[state=checked]:enabled:hover:bg-action-primary-hover data-[state=checked]:enabled:active:border-action-primary-active data-[state=checked]:enabled:active:bg-action-primary-active focus-visible:ring-halo focus-visible:ring-focus-halo";
+
+export const LINK =
+  "cursor-pointer text-content-link underline decoration-hair underline-offset-link transition-[color,text-decoration-color,scale] duration-[var(--motion-duration-instant)] ease-productive-in-out motion-reduce:transition-none motion-reduce:active:scale-100 hover:text-content-link-hover hover:decoration-thick active:scale-(--motion-scale-press)";
