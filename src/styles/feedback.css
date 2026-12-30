@@ -550,21 +550,34 @@ main #pillars[data-slot="section"] {
   }
 }
 
-/* Innovation Lab: one plain card with the labs as tiles, like the live page */
+/* Innovation Lab: one plain card, a padded photo beside the labs as tiles */
 .sxfb-labs {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-4);
   margin-top: var(--space-10);
-  padding: var(--space-5);
+  /* Same inset as the section's other photo cards */
+  padding: var(--space-3);
 }
 .sxfb-labs ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.sxfb-labs-top {
+.sxfb-labs-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: var(--radius-md);
+}
+.sxfb-labs-body {
   display: grid;
+  align-content: center;
   gap: var(--space-6);
+  min-width: 0;
+  padding: 0 var(--space-1) var(--space-2);
 }
 .sxfb-labs .sxc-title {
   margin: 0;
@@ -580,6 +593,10 @@ main #pillars[data-slot="section"] {
   font-size: var(--sx-tp-card);
   line-height: var(--sx-tp-card-lh);
   color: rgb(255 255 255/0.8);
+}
+.sxfb-alumni {
+  align-self: end;
+  padding-top: var(--space-2);
 }
 .sxfb-alumni > p {
   margin: 0 0 var(--space-3);
@@ -633,8 +650,11 @@ main #pillars[data-slot="section"] {
   height: 22px;
 }
 @media (width >= 672px) {
-  .sxfb-labs {
-    padding: var(--space-6);
+  .sxfb-labs-photo {
+    aspect-ratio: 5 / 2;
+  }
+  .sxfb-labs-body {
+    padding-inline: var(--space-2);
   }
   .sxfb-alumni img {
     height: 1.25rem;
@@ -651,22 +671,21 @@ main #pillars[data-slot="section"] {
 }
 @media (width >= 1056px) {
   .sxfb-labs {
-    gap: var(--space-8);
-    padding: var(--space-8);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-6);
   }
-  .sxfb-labs-top {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-12);
+  .sxfb-labs-photo {
+    /* Follows the text height instead of setting it */
+    height: 0;
+    min-height: 100%;
+    aspect-ratio: auto;
   }
-  .sxfb-lab-list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .sxfb-lab-list > li:nth-child(n) {
-    grid-column: auto;
-  }
-  .sxfb-lab-icon {
-    width: 3rem;
-    height: 3rem;
+  .sxfb-labs-body {
+    /* Taller than the text needs: the spare height sits above the alumni logos */
+    grid-template-rows: auto auto 1fr;
+    align-content: stretch;
+    min-height: 24rem;
+    padding: var(--space-3) var(--space-2) var(--space-3) 0;
   }
 }
 .sxfb-labs,
@@ -677,13 +696,6 @@ main #pillars[data-slot="section"] {
   color: #fff;
 }
 @media (width < 1056px) {
-  /* Alumni logos close the card, under the labs */
-  .sxfb-labs-top {
-    display: contents;
-  }
-  .sxfb-alumni {
-    order: 1;
-  }
   #innovation-lab .sxsg-list[data-look="hairline_row"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -701,9 +713,31 @@ main #pillars[data-slot="section"] {
 }
 .sxfb-fund {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
   margin-top: var(--space-10);
-  padding: var(--space-6);
+  padding: var(--space-3);
+}
+.sxfb-fund > img {
+  display: block;
+  width: 100%;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: 55% 50%;
+  border-radius: var(--radius-md);
+}
+@media (width >= 672px) {
+  .sxfb-fund {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .sxfb-fund > img {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
 }
 .sxfb-fund .sxc-title {
   margin: 0;
@@ -713,7 +747,7 @@ main #pillars[data-slot="section"] {
   color: #fff;
 }
 .sxfb-fund .sxc-text {
-  margin: 0;
+  margin: var(--space-2) 0 0;
   font-size: var(--sx-tp-card);
   line-height: var(--sx-tp-card-lh);
   color: #fff;

@@ -375,7 +375,16 @@ export default function InnovationLab() {
               </div>
             </div>
             <article className="sxfb-labs" data-sx-enter="card">
-              <div className="sxfb-labs-top">
+              <img
+                className="sxfb-labs-photo"
+                src="/images/sst-lab-student-robotics-960.webp"
+                alt="A student building a robotic hand in the Innovation Lab"
+                width="960"
+                height="565"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="sxfb-labs-body">
                 <div>
                   <h3 className="sxc-title">5+ hi-tech labs</h3>
                   <p className="sxc-text">
@@ -383,6 +392,16 @@ export default function InnovationLab() {
                     incubated in SST's Innovation Lab.
                   </p>
                 </div>
+                <ul className="sxfb-lab-list">
+                  {LABS.map(([name, icon]) => (
+                    <li key={name}>
+                      <span className="sxfb-lab-icon">
+                        <span className="sxfb-ico" style={{ "--ico": `url(/images/icons/${icon}.svg)` }} aria-hidden="true" />
+                      </span>
+                      {name}
+                    </li>
+                  ))}
+                </ul>
                 <div className="sxfb-alumni">
                   <p>Founded by alumni from</p>
                   <ul>
@@ -394,22 +413,20 @@ export default function InnovationLab() {
                   </ul>
                 </div>
               </div>
-              <ul className="sxfb-lab-list">
-                {LABS.map(([name, icon]) => (
-                  <li key={name}>
-                    <span className="sxfb-lab-icon">
-                      <span className="sxfb-ico" style={{ "--ico": `url(/images/icons/${icon}.svg)` }} aria-hidden="true" />
-                    </span>
-                    {name}
-                  </li>
-                ))}
-              </ul>
             </article>
             <div className="sxfb-fund" data-sx-enter="card">
-              <h3 className="sxc-title">₹2 Crore+ Dedicated Fund</h3>
-              <p className="sxc-text">
-                Enabling students to turn bold ideas into venture-backed companies with institutional support.
-              </p>
+              <img
+                src="/images/sst-campus-classroom-student-presents-960.webp"
+                alt="A student standing to present an idea in class"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h3 className="sxc-title">₹2 Crore+ Dedicated Fund</h3>
+                <p className="sxc-text">
+                  Enabling students to turn bold ideas into venture-backed companies with institutional support.
+                </p>
+              </div>
             </div>
             <h3
               data-slot="heading"
